@@ -115,6 +115,8 @@
   body.st-cat .cats{grid-auto-rows:clamp(84px,18svh,176px);gap:clamp(8px,1.2svh,12px)}
   body.st-cat .cat{padding:6px;font-size:clamp(13px,2svh,17px);gap:clamp(4px,1.2svh,12px);justify-content:center;border-radius:18px}
   body.st-cat .cat .e{font-size:clamp(28px,5.8svh,54px)}
+  body.st-cat .cats.rows5{grid-auto-rows:clamp(60px,12.5svh,140px);gap:clamp(6px,1svh,10px)}
+  body.st-cat .cats.rows5 .cat .e{font-size:clamp(24px,4.6svh,46px)}
   .confirm .seg button{padding:clamp(10px,3.3svh,30px) 0;font-size:clamp(14px,2.3svh,19px)}
   .confirm .note{padding:clamp(10px,2.6svh,22px) 14px;font-size:clamp(14px,2.1svh,17px)}
   .cfhead{font-size:clamp(17px,2.8svh,22px)}
@@ -244,8 +246,8 @@
   .nudge{margin:0 16px 7px;background:var(--want-bg);border:1px solid var(--line);border-radius:12px;
     padding:9px 12px;font-size:12px;color:var(--ink);display:none;cursor:pointer;box-shadow:var(--shadow);text-align:center}
   .nudge b{color:var(--want)}
-  /* the after-log card sits under the month total, in the hero's empty
-     space — it used to cover . 0 ⌫ and Next for six seconds */
+  /* the after-log card floats over the month header for six seconds —
+     below it covered the keys, then Recent · Insights · Undo */
   .last{position:fixed;left:50%;top:var(--lastTop,96px);transform:translateX(-50%) translateY(-12px);
     width:calc(100% - 28px);max-width:492px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:10px 12px;opacity:0;pointer-events:none;transition:.25s;z-index:40;
@@ -288,6 +290,17 @@
   .mk-foot{display:flex;align-items:center;gap:8px;margin-top:6px}
   .mk-foot small{color:var(--ink3);font-size:11px}
   .mk-foot button{margin-left:auto;border:0;background:var(--mint-bg);color:var(--mint);font-weight:600;font-size:12px;border-radius:10px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+  .mkd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin:6px 0}
+  .mkd.r-love{border-color:#f4c4d2;background:#fff6f9}
+  .mkd-name{width:100%;box-sizing:border-box;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:15px;font-family:inherit}
+  .mkd-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .mkd-price{width:64px;flex:none;box-sizing:border-box;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 9px;font-size:15px;font-family:inherit}
+  .mkd-faces{display:flex;gap:3px;flex:1;min-width:0}
+  .mkd-faces button,.mkd-rank,.mkd-x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;line-height:1;padding:0;cursor:pointer;filter:grayscale(1);opacity:.5}
+  .mkd-faces button.on,.mkd-rank.on{filter:none;opacity:1;background:linear-gradient(160deg,#fbeef6,#f1e4fa);border-color:#ead3ea}
+  .mkd-rank{margin-left:auto}
+  .mkd-x{filter:none;opacity:.6;color:var(--ink3);font-size:18px}
+  .mkd-add{width:100%;margin:2px 0 4px;padding:9px;border:1px dashed #ead3ea;border-radius:12px;background:none;color:var(--lav);font:600 13px/1 inherit;cursor:pointer}
   .mk-here{font-size:12.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin:2px 0 4px}
   /* 🎡 Where should we eat? — the laptop Makan wheel, same rules, read-only */
   .mk-wbtn{width:100%;border:1px solid #ead3ea;background:linear-gradient(150deg,#fdf1f5,#f1e4fa 60%,#fdf5e8);border-radius:14px;padding:10px 12px;margin:0 0 10px;
@@ -496,9 +509,125 @@
   .usBody .usn2{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .usBody small{font-size:11px;color:var(--ink2);margin-top:2px}
   .usAmt{align-self:center;font-size:13px;font-weight:700;color:var(--ink2)}
+
+  /* ══ logging, dressed up (2026-12-03, hers: "can we improve the UI for
+     logging?" → the spend screens, "looks plain"). A pastel sky with a
+     few twinkles behind everything; glossy keys that light up under the
+     finger; the amount in a lavender→pink→butter gradient that bounces
+     as you type; each group tile its own pastel; a sheen on Next and Log. ══ */
+  html{background:linear-gradient(165deg,#f6ecfb 0%,#fbeaf2 42%,#fdf1ec 72%,#fbf3dc 100%);background-color:#f7eaed}
+  body{background:transparent}
+  #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  #sky::before{content:'';position:absolute;width:340px;height:340px;left:-120px;top:22%;border-radius:50%;
+    background:radial-gradient(circle,rgba(195,177,243,.35),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+  #sky::after{content:'';position:absolute;width:300px;height:300px;right:-110px;bottom:8%;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,173,196,.33),transparent 70%);animation:drift 17s ease-in-out infinite alternate-reverse}
+  #sky i{position:absolute;font-style:normal;opacity:.5;animation:tw 3.6s ease-in-out infinite}
+  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(40px,-30px)}}
+
+  .key{background:linear-gradient(170deg,#ffffff 0%,#fdf7fa 55%,#f5eefb 100%);border:1px solid rgba(214,170,214,.38);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(199,154,216,.10),0 4px 12px -6px rgba(170,110,160,.5);
+    color:#5b4660;font-weight:600;transition:transform .12s cubic-bezier(.3,1.6,.5,1),background .12s,box-shadow .12s}
+  .key.act{background:linear-gradient(170deg,#fbf4ff,#efe4fb);color:#a77bc4}
+  .key:active,.key.tap{transform:scale(.93);background:linear-gradient(170deg,#fde7f1,#efe2fb);
+    box-shadow:inset 0 1px 0 #fff,0 0 0 3px rgba(233,169,217,.28),0 6px 18px -6px rgba(227,154,180,.75)}
+  /* one colour, not a rainbow (hers: "the coloured numbers look a bit off") —
+     a deep rose ink with a soft shine that passes over it now and then */
+  .amt > span:first-child{background:linear-gradient(105deg,#b0548c 0%,#b0548c 42%,#f7cde3 50%,#b0548c 58%,#b0548c 100%);
+    background-size:300% 100%;background-position:100% 0;animation:amtShine 5s ease-in-out infinite;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 2px;display:inline-block}
+  /* the Log moment: pastel sparkles + the emoji rise from the button, a ring
+     ripples out, a little "logged ✓" floats up; the month total counts up */
+  .pop.lp,.pop.ls{animation-name:lpop;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 2px 4px rgba(170,110,160,.35))}
+  .pop.lp{font-size:24px}
+  .pop.ls{font-size:17px;font-weight:700}
+  @keyframes lpop{0%{transform:translate(-50%,0) scale(.5);opacity:1}65%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.25);opacity:0}}
+  .logring{position:fixed;pointer-events:none;z-index:49;border-radius:18px;border:2px solid rgba(233,169,217,.9);
+    box-shadow:0 0 18px rgba(233,169,217,.7);animation:logring .6s ease-out forwards}
+  @keyframes logring{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.18,1.6)}}
+  .logged{position:fixed;pointer-events:none;z-index:51;transform:translate(-50%,0);padding:6px 14px;border-radius:99px;
+    font-size:14px;font-weight:700;color:#fff;background:linear-gradient(120deg,#e9a0bd,#d39ad6 55%,#b9a2ec);
+    box-shadow:0 8px 20px -8px rgba(199,138,200,.8);animation:logged 1s ease-out forwards}
+  @keyframes logged{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.05)}
+    70%{opacity:1;transform:translate(-50%,-22px) scale(1)}100%{opacity:0;transform:translate(-50%,-40px) scale(.96)}}
+  .mtot.up .mnum{display:inline-block;animation:bump .35s cubic-bezier(.3,1.8,.5,1) .6s}
+  .bar.glow > i{box-shadow:0 0 12px rgba(233,169,217,.9)}
+  .bar.glow > i::after{animation:sheen .9s ease-out 2}
+  .mk-nop{font-size:11px;font-weight:600;color:#a1564f;background:#fdf0ef;border-radius:99px;padding:1px 7px;margin-left:4px}
+
+  /* ══ backgrounds she can pick (Settings → Background, 2026-12-03: "a bit
+     bored of the background"). html[data-bg] sets the wash, #sky holds the
+     moving parts. Only transform/opacity animate — cheap on the phone. ══ */
+  html[data-bg="aurora"]{background:linear-gradient(170deg,#fbf7fd 0%,#f4f0fd 45%,#f0f8f5 100%)}
+  #sky .rb{position:absolute;left:-40%;width:180%;height:250px;border-radius:50%;filter:blur(26px);opacity:.9;
+    animation:wave var(--d,18s) ease-in-out infinite alternate}
+  @keyframes wave{from{transform:translate(-6%,0) rotate(-8deg) scaleY(.8)}to{transform:translate(6%,40px) rotate(6deg) scaleY(1.2)}}
+  html[data-bg="bubbles"]{background:linear-gradient(175deg,#f5f1fe 0%,#eef6fd 50%,#fdf0f6 100%)}
+  #sky .bb{position:absolute;bottom:-140px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,0) 20%),
+      radial-gradient(circle at 68% 74%,rgba(185,162,236,.30),transparent 50%),
+      radial-gradient(circle,rgba(255,255,255,.35) 50%,rgba(233,169,217,.85) 66%,rgba(140,205,240,.75) 72%,rgba(195,177,243,.8) 76%,transparent 79%);
+    box-shadow:0 6px 18px -8px rgba(170,120,200,.5);
+    animation:rise var(--d,22s) linear infinite;animation-delay:var(--dl,0s)}
+  @keyframes rise{0%{transform:translate(0,0)}25%{transform:translate(14px,-30vh)}50%{transform:translate(-10px,-60vh)}75%{transform:translate(12px,-90vh)}100%{transform:translate(0,-125vh)}}
+  html[data-bg="stars"]{background:linear-gradient(180deg,#d6c9fa 0%,#e6d3f6 35%,#f9dcea 75%,#fde6d8 100%)}
+  #sky .moon{position:absolute;right:9%;top:26%;width:54px;height:54px;border-radius:50%;
+    box-shadow:-12px 6px 0 0 #fff6d8;filter:drop-shadow(0 0 14px rgba(255,236,170,.9));transform:rotate(-20deg)}
+  #sky .dot{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 4px 2px rgba(255,255,255,.9),0 0 10px 3px rgba(214,150,214,.7);animation:tw var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+  #sky .shoot{position:absolute;width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);
+    filter:drop-shadow(0 0 4px #fff);opacity:0;animation:shoot 9s ease-in infinite;animation-delay:var(--dl,2s)}
+  @keyframes shoot{0%,88%{opacity:0;transform:translate(0,0) rotate(-28deg)}90%{opacity:1}100%{opacity:0;transform:translate(-200px,110px) rotate(-28deg)}}
+  html[data-bg="snow"]{background:linear-gradient(180deg,#dbe8fc 0%,#ebe4fb 50%,#fbe3ee 100%)}
+  #sky .fl{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px #9fb6ee,0 0 8px rgba(130,150,230,.8);animation:fall var(--d,14s) linear infinite;animation-delay:var(--dl,0s)}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(22px,55vh) rotate(180deg)}100%{transform:translate(-8px,112vh) rotate(360deg)}}
+  html[data-bg="bubbles"] #sky::before,html[data-bg="snow"] #sky::before{background:radial-gradient(circle,rgba(170,205,240,.35),transparent 70%)}
+  .bgpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 6px}
+  .bgpick button{border:1.5px solid rgba(214,170,214,.35);border-radius:16px;padding:0 0 8px;background:#fff;overflow:hidden;
+    font-size:12px;font-weight:700;color:var(--ink2);box-shadow:0 4px 12px -8px rgba(160,100,150,.5)}
+  .bgpick button.on{border-color:#d39ad6;box-shadow:0 0 0 3px rgba(211,154,214,.3)}
+  .bgpick i{display:grid;place-items:center;height:52px;margin-bottom:6px;font-style:normal;font-size:22px}
+  @media (prefers-reduced-motion:reduce){#sky .rb,#sky .bb,#sky .dot,#sky .shoot,#sky .fl{animation:none}#sky .shoot{display:none}}
+  @keyframes amtShine{0%,55%{background-position:100% 0}85%,100%{background-position:0 0}}
+  .amt > span:first-child small{-webkit-text-fill-color:#c9a0c0}
+  .amt small{color:#c9a0c0}
+  .amt.zero > span:first-child{background:none;-webkit-text-fill-color:var(--ink3)}
+  .amt.bump > span:first-child{animation:bump .22s cubic-bezier(.3,1.8,.5,1)}
+  @keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+  .kspark{position:fixed;pointer-events:none;z-index:45;font-size:13px;animation:kspark .6s ease-out forwards}
+  @keyframes kspark{from{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(40deg)}}
+
+  .next,.confirm .go{position:relative;overflow:hidden;background:linear-gradient(120deg,#e9a0bd,#d39ad6 55%,#b9a2ec);
+    box-shadow:0 8px 22px -8px rgba(199,138,200,.75),inset 0 1px 0 rgba(255,255,255,.45)}
+  .next::after,.confirm .go::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
+    background-size:250% 100%;animation:sheen 3.8s ease-in-out infinite;pointer-events:none}
+  .next:disabled::after,.confirm .go:disabled::after{display:none}
+  .next:disabled{background:rgba(255,255,255,.55);color:var(--ink3);box-shadow:none;border:1px dashed rgba(214,170,214,.5)}
+
+  .cats:not(.subs) .cat{border-color:rgba(214,170,214,.32);
+    box-shadow:inset 0 1px 0 #fff,0 5px 14px -8px rgba(160,100,150,.45);transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s}
+  .cats:not(.subs) .cat:nth-of-type(6n+1){background:linear-gradient(160deg,#fff 0%,#fde6f0 100%)}
+  .cats:not(.subs) .cat:nth-of-type(6n+2){background:linear-gradient(160deg,#fff 0%,#eee5fd 100%)}
+  .cats:not(.subs) .cat:nth-of-type(6n+3){background:linear-gradient(160deg,#fff 0%,#fcf1cf 100%)}
+  .cats:not(.subs) .cat:nth-of-type(6n+4){background:linear-gradient(160deg,#fff 0%,#e2f5ec 100%)}
+  .cats:not(.subs) .cat:nth-of-type(6n+5){background:linear-gradient(160deg,#fff 0%,#fde7dc 100%)}
+  .cats:not(.subs) .cat:nth-of-type(6n){background:linear-gradient(160deg,#fff 0%,#e3eefd 100%)}
+  .cats .cat:active{transform:scale(.94)}
+  .cat .e{filter:drop-shadow(0 3px 4px rgba(120,70,110,.18))}
+  .cats.subs .cat:not(.back){background:linear-gradient(160deg,#fff 0%,#fbeaf4 45%,#efe4fb 100%);border-color:rgba(214,170,214,.45);
+    box-shadow:inset 0 1px 0 #fff,0 5px 14px -8px rgba(160,100,150,.45)}
+  .cats.subs .cat.back{background:rgba(255,255,255,.55);border-style:dashed}
+
+  .confirm{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(251,236,246,.94) 50%,rgba(239,228,251,.94));
+    border:1px solid rgba(214,170,214,.5);box-shadow:0 14px 34px -18px rgba(160,100,170,.7),inset 0 1px 0 #fff}
+  .confirm::after{content:'✦';position:absolute;right:14px;top:-9px;font-size:16px;color:#e9a9d9;animation:tw 3s ease-in-out infinite;pointer-events:none}
+  .cfhead{font-size:clamp(18px,3svh,23px)}
+  .confirm .seg{background:rgba(255,255,255,.65);box-shadow:inset 0 1px 2px rgba(150,100,140,.08)}
+  .confirm .seg button.on{box-shadow:0 3px 10px -4px rgba(170,110,160,.5)}
+  @media (prefers-reduced-motion:reduce){#sky::before,#sky::after,#sky i,.next::after,.confirm .go::after,.confirm::after,.amt.bump > span:first-child,.amt > span:first-child,.pop,.logring,.logged,.mtot.up .mnum,.bar.glow > i::after{animation:none}.logring,.logged{display:none}}
 </style>
 </head>
 <body>
+<div id="sky" aria-hidden="true"></div>
   <header onclick="insMonth=null;insTab='month';openSheet('break')">
     <div class="htop"><div class="month" id="monthLbl">—</div><div class="hday" id="hday"></div></div>
     <div class="mtot num" id="mtot">RM 0</div>
@@ -555,7 +684,7 @@
 
 <script>
 "use strict";
-var APP_VERSION='2026-11-18a'; /*APPVER:2026-11-18a*/
+var APP_VERSION='2026-12-03j'; /*APPVER:2026-12-03j*/
 /* Categories are groups with optional sub-categories. An entry stores the
    group in `cat` (so every total, and the suite reading the gist, still
    rolls up by group) and the sub in `sub`. A group with no subs logs
@@ -569,8 +698,8 @@ var DEFAULT_CATS = [
   {e:'🏋️‍♀️',n:'Fitness',subs:[{e:'🧘‍♀️',n:'Classes'},{e:'🏸',n:'Equipment'}]},
   {e:'🚗',n:'Transport',subs:[{e:'🅿️',n:'Parking & toll'},{e:'🚕',n:'Grab rides'},{e:'🔧',n:'Car care'},{e:'⚡',n:'EV charging'}]},
   {e:'🏠',n:'Home',subs:[{e:'🧺',n:'Necessities'},{e:'🛋️',n:'Home items'}]},
-  {e:'🛍️',n:'Shopping',subs:[{e:'👗',n:'Clothes'},{e:'💄',n:'Beauty'},{e:'📦',n:'Online'},{e:'🎧',n:'Gadgets'}]},
-  {e:'🐾',n:'Gomi',subs:[{e:'🦴',n:'Food & treats'},{e:'🩹',n:'Vet'},{e:'🛁',n:'Grooming & supplies'}]},
+  {e:'🛍️',n:'Shopping',subs:[{e:'👗',n:'Clothes'},{e:'👟',n:'Shoes'},{e:'👜',n:'Bags'},{e:'💍',n:'Accessories'},{e:'💄',n:'Beauty'},{e:'📱',n:'Phone & tech'},{e:'✏️',n:'Stationery'},{e:'📝',n:'Others'}]},
+  {e:'🐾',n:'Gomi',subs:[{e:'🥣',n:'Food'},{e:'🦴',n:'Treats'},{e:'🩹',n:'Vet'},{e:'🛁',n:'Grooming & supplies'}]},
   {e:'📌',n:'Others',subs:[{e:'🎁',n:'Gifts'},{e:'✈️',n:'Travel'}]}
 ];
 /* The old flat names and where they live now. Groups that kept their name
@@ -695,7 +824,51 @@ migrateCats();
   cfg.cats.forEach(function(g){ if(F[g.e]) g.e=F[g.e]; (g.subs||[]).forEach(function(sb){ if(F[sb.e]) sb.e=F[sb.e]; }); });
   cfg.emojiV=1; save(CKEY,cfg);
 })();
+/* Shopping by WHAT she bought (2026-12-03, hers: "sometimes i buy
+   clothes, bags, shoes, or even things like phone accessories"). Once:
+   Shoes, Bags, Accessories join after Clothes; Gadgets becomes Phone &
+   tech; Online goes — it said where, not what. Subs she added herself
+   stay, after these. Entries follow in syncCatIcons (SUB_MOVES). */
+(function shopSubs(){
+  if(cfg.shopV>=2) return;
+  var g=cfg.cats.find(function(c){return catNorm(c.n)==='shopping';});
+  if(g){
+    var want=[{e:'👗',n:'Clothes'},{e:'👟',n:'Shoes'},{e:'👜',n:'Bags'},{e:'💍',n:'Accessories'},{e:'💄',n:'Beauty'},{e:'📱',n:'Phone & tech'},{e:'✏️',n:'Stationery'}];
+    var has=function(n){return g.subs.find(function(x){return catNorm(x.n)===catNorm(n);});};
+    var out=want.map(function(w){
+      var mine=has(w.n)||(w.n==='Phone & tech'?has('Gadgets'):null);
+      return mine?{e:(mine.n===w.n?mine.e:w.e),n:w.n}:w;
+    });
+    g.subs.forEach(function(x){
+      var k=catNorm(x.n);
+      if(k==='online'||k==='gadgets'||k==='others') return;
+      if(!out.some(function(o){return catNorm(o.n)===k;})) out.push(x);
+    });
+    /* her own "anything else" tile, always last — write what it was in the note */
+    out.push(has('Others')||{e:'📝',n:'Others'});
+    g.subs=out;
+  }
+  cfg.shopV=2; save(CKEY,cfg);
+})();
 
+/* subs that were renamed or retired: where their entries go now
+   ('' = back to the group, so they show in "to re-file") */
+var SUB_MOVES = { shopping: { gadgets:'Phone & tech', online:'' }, gomi: { 'food & treats':'' } };
+/* Gomi: food and treats apart (2026-12-03, hers: "want to track which am
+   i spending more on"). Once: Food & treats becomes Food + Treats in its
+   place; old Food & treats entries go back to plain Gomi so they show in
+   "to re-file" — only she knows which each one was. */
+(function gomiSubs(){
+  if(cfg.gomiV>=1) return;
+  var g=cfg.cats.find(function(c){return catNorm(c.n)==='gomi';});
+  if(g){
+    var at=g.subs.findIndex(function(x){return catNorm(x.n)==='food & treats';});
+    var has=function(n){return g.subs.some(function(x){return catNorm(x.n)===n;});};
+    var add=[]; if(!has('food')) add.push({e:'🥣',n:'Food'}); if(!has('treats')) add.push({e:'🦴',n:'Treats'});
+    if(at>=0) g.subs.splice.apply(g.subs,[at,1].concat(add)); else g.subs=add.concat(g.subs);
+  }
+  cfg.gomiV=1; save(CKEY,cfg);
+})();
 function syncCatIcons(){
   /* Old rows are refiled under their new group/sub (stamped, so the cloud
      copy and the other device take the new filing), and an entry's icon is
@@ -712,6 +885,8 @@ function syncCatIcons(){
       var tw=cfg.cats.find(function(g){return catNorm(g.n)===catNorm(e.cat);});
       if(tw){ e.cat=tw.n; e.u=now; moved=true; }
     }
+    if(e.sub){ var mv=SUB_MOVES[catNorm(e.cat)], g0=findGroup(e.cat), to=mv&&mv[catNorm(e.sub)];
+      if(to!=null && g0 && !findSub(g0,e.sub) && (to==='' || findSub(g0,to))){ if(to) e.sub=to; else delete e.sub; e.u=now; moved=true; } }
     if(e.sub){ var gg=findGroup(e.cat), ts=gg&&!findSub(gg,e.sub)&&gg.subs.find(function(x){return catNorm(x.n)===catNorm(e.sub);});
       if(ts){ e.sub=ts.n; e.u=now; moved=true; } }
     var want=iconFor(e.cat,e.sub);
@@ -741,6 +916,35 @@ function streak(){
   return n;
 }
 
+/* the month total climbs to its new number (only upward, only after the
+   first paint) and the bar under it shimmers once */
+var mtotShown=null, mtotRaf=0;
+function countUp(el,to){
+  var lc=document.getElementById('last'), held=mtotHoldNext||(lc&&lc.classList.contains('show')); mtotHoldNext=false;
+  if(mtotPend&&held&&Math.round(to)===Math.round(mtotPend[1])){ el.querySelector('.mnum').textContent=fmt(mtotPend[0]); return; } // a repaint while waiting
+  var from=mtotPend?mtotPend[0]:mtotShown; mtotShown=to; mtotPend=null;
+  if(from===null||to<=from||Math.round(to)===Math.round(from)||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var num=el.querySelector('.mnum');
+  /* the tap-to-fix card sits over the header right after a log — hold the
+     old number and climb once the card goes away, so she sees it */
+  if(held){ num.textContent=fmt(from); mtotPend=[from,to]; return; }
+  runCount(el,from,to);
+}
+var mtotPend=null, mtotHoldNext=false; // logExpense sets it: the card opens right after this paint
+function runCount(el,from,to){
+  var num=el.querySelector('.mnum'); if(!num) return;
+  var t0=performance.now(), D=900;
+  cancelAnimationFrame(mtotRaf);
+  num.textContent=fmt(from);
+  el.classList.remove('up'); void el.offsetWidth; el.classList.add('up');
+  var bw=document.getElementById('barw'); bw.classList.remove('glow'); void bw.offsetWidth; bw.classList.add('glow');
+  setTimeout(function(){ el.classList.remove('up'); bw.classList.remove('glow'); },1900);
+  (function step(now){
+    var k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3);
+    num.textContent=fmt(from+(to-from)*e);
+    if(k<1) mtotRaf=requestAnimationFrame(step);
+  })(t0);
+}
 function renderTotals(){
   var mo = thisMonth(), mTot = mo.reduce(function(s,e){return s+e.amt;},0);
   var tToday = mo.filter(function(e){return entryDay(e)===todayKey();}).reduce(function(s,e){return s+e.amt;},0);
@@ -751,7 +955,9 @@ function renderTotals(){
      measures (2026-11-18). Everything logged shows as "all in" on the
      Excluded line. No budget: the plain month total. */
   var hsp=cfg.budget>0?budgetSplit(mo):null;
-  document.getElementById('mtot').innerHTML = '<small>RM</small>'+fmt(hsp?hsp.life:mTot)+'<span class="mlab">'+(hsp?'everyday':'spent')+'</span>';
+  var mNow=hsp?hsp.life:mTot, mEl=document.getElementById('mtot');
+  mEl.innerHTML = '<small>RM</small><span class="mnum">'+fmt(mNow)+'</span><span class="mlab">'+(hsp?'everyday':'spent')+'</span>';
+  countUp(mEl, mNow);
   var st=streak(), fire=st>=2?' · 🔥'+st:'';
   var left='<span>RM <b>'+fmt(tToday)+'</b> today'+fire+'</span>';
   var bar=document.getElementById('bar'), bw=document.getElementById('barw');
@@ -960,7 +1166,7 @@ function renderCats(){
   }
   // subs in two wide columns: a short list then fills the same block as the groups instead of leaving a hole
   var cols=g?2:(tiles.length>9?4:3);
-  c.className='cats'+(cols===4?' g4':'')+(g?' subs':'');
+  c.className='cats'+(cols===4?' g4':'')+(g?' subs':'')+(Math.ceil(tiles.length/cols)>4?' rows5':''); // 5+ rows: shorter tiles so the last row isn't under the fold
   var n=tiles.length, rem=n%cols, head=rem?n-rem:n;
   tiles.forEach(function(t,idx){
     if(!g && idx===head && rem){ // push the last partial row to the right so the most-used (last) sit bottom-right
@@ -1027,6 +1233,9 @@ function pick(g,s,el){
   if(d.need) cfg.need=d.need;
   renderMethods(); renderNeed();
   renderCats(); renderPend();
+  /* an "Others" tile means the note IS the category: ask for it */
+  var nt=document.getElementById('note');
+  if(nt){ var other=s&&s.n===CATCH; nt.placeholder=other?'what was it? e.g. umbrella, phone stand':'note (optional) · e.g. flight, gym, haircut'; if(other) try{ nt.focus(); }catch(e){} }
   if(navigator.vibrate) navigator.vibrate(8);
 }
 var step='amt';
@@ -1073,6 +1282,7 @@ function renderKeys(){
   ['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(function(t){
     var b=document.createElement('button');b.className='key'+(t==='⌫'||t==='.'?' act':'');b.textContent=t;
     b.onclick=function(){press(t);};
+    b.addEventListener('pointerdown',function(){ b.classList.add('tap'); setTimeout(function(){ b.classList.remove('tap'); },160); });
     if(t==='1'){ // the balloon is its own button above the key, so it never eats a 1
       var h=document.createElement('button'); h.className='hcharm'; h.setAttribute('aria-label','For him');
       h.innerHTML='<svg viewBox="0 0 24 46"><g class="hb"><path class="hp" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/><path class="hk" d="M10.9 22.4h2.2L12 20.6z"/></g><path class="hs" d="M12 22.4C14.8 28 9.2 34 12 46"/></svg>';
@@ -1083,14 +1293,32 @@ function renderKeys(){
   });
 }
 function toggleHim(){ document.body.classList.toggle('him'); if(navigator.vibrate) navigator.vibrate(10); }
-function burst(em,n){ // em: one emoji, or a list to mix
-  for(var i=0;i<(n||6);i++){
-    var s=document.createElement('span');s.className='pop';s.textContent=Array.isArray(em)?em[i%em.length]:em;
-    s.style.setProperty('--dx',(Math.random()*160-80)+'px');
-    s.style.setProperty('--dy',(-40-Math.random()*110)+'px');
+function burst(em,n,from){ // em: one emoji, or a list to mix; from: a rect to rise out of
+  var SP=['✦','✧','♡','✦'], COL=['#c3b1f3','#e9a9d9','#f2c94c','#f2adc4','#9fd8c0'];
+  var total=n||6, x=from?from.left+from.width/2:null, y=from?from.top+from.height/2:null;
+  if(from) total+=8; // pastel sparkles in between the emoji
+  for(var i=0;i<total;i++){
+    var spark=from&&i>=(n||6), s=document.createElement('span');
+    s.className='pop'+(from?(spark?' ls':' lp'):'');
+    s.textContent=spark?SP[i%SP.length]:(Array.isArray(em)?em[i%em.length]:em);
+    if(spark) s.style.color=COL[i%COL.length];
+    if(from){ s.style.left=(x+(Math.random()*from.width*.6-from.width*.3))+'px'; s.style.top=y+'px'; }
+    s.style.setProperty('--dx',(Math.random()*(from?220:160)-(from?110:80))+'px');
+    s.style.setProperty('--dy',(-(from?70:40)-Math.random()*(from?150:110))+'px');
+    if(from) s.style.animationDuration=(.75+Math.random()*.35)+'s';
     document.body.appendChild(s);
-    setTimeout(function(el){return function(){el.remove();};}(s),700);
+    setTimeout(function(el){return function(){el.remove();};}(s),1150);
   }
+}
+/* the ring + "logged ✓" pill where the Log button was */
+function loggedFx(r){
+  if(!r||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var g=document.createElement('div'); g.className='logring';
+  g.style.left=r.left+'px'; g.style.top=r.top+'px'; g.style.width=r.width+'px'; g.style.height=r.height+'px';
+  var t=document.createElement('div'); t.className='logged'; t.textContent='logged ✓';
+  t.style.left=(r.left+r.width/2)+'px'; t.style.top=(r.top-8)+'px';
+  document.body.appendChild(g); document.body.appendChild(t);
+  setTimeout(function(){g.remove();t.remove();},1050);
 }
 
 function press(t){
@@ -1103,6 +1331,19 @@ function press(t){
     if(amt.replace('.','').length>7) amt=amt.slice(0,-1);
   }
   renderAmt();
+  amtJoy(t!=='⌫');
+}
+/* the amount bounces, and a digit sends up one small ✦ */
+function amtJoy(spark){
+  var el=document.getElementById('amt'); if(!el) return;
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  if(!spark||amt===''||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var r=el.getBoundingClientRect(), s=document.createElement('span');
+  s.className='kspark'; s.textContent=['✦','✧','♡'][Math.floor(Math.random()*3)];
+  s.style.color=['#c3b1f3','#e9a9d9','#f2c94c'][Math.floor(Math.random()*3)];
+  s.style.left=(r.left+r.width/2+40+Math.random()*50)+'px'; s.style.top=(r.top+r.height/2-10)+'px';
+  s.style.setProperty('--dx',(Math.random()*40-10)+'px'); s.style.setProperty('--dy',(-30-Math.random()*30)+'px');
+  document.body.appendChild(s); setTimeout(function(){ s.remove(); },650);
 }
 var manualSel={method:false,need:false}; // user touched a toggle since last log → their pick beats the learned default
 document.getElementById('methodSeg').addEventListener('click',function(e){if(e.target.dataset.v){cfg.method=e.target.dataset.v;manualSel.method=true;save(CKEY,cfg);renderMethods();}});
@@ -1129,6 +1370,7 @@ function logExpense(cat,sub,el){
   var v=toRM(typed);
   var noteEl=document.getElementById('note'); var note=(noteEl&&noteEl.value||'').trim();
   var em=sub?sub.e:cat.e;
+  var goEl=el||document.querySelector('.confirm .go'), from=goEl&&goEl.offsetParent?goEl.getBoundingClientRect():null;
   var useM=cfg.method, useN=cfg.need; // the card already showed the learned defaults
   var firstToday = !entries.some(function(x){return entryDay(x)===todayKey();});
   var entry={id:genId(), amt:v, cat:cat.n, e:em, method:useM, need:useN, note:note, ts:new Date().toISOString(), u:Date.now()};
@@ -1142,10 +1384,11 @@ function logExpense(cat,sub,el){
   try{ localStorage.setItem(LASTLOG_KEY,entry.id); }catch(_){}
   save(CKEY,cfg); // what she logged with becomes the starting point for a category it hasn't learned yet
   manualSel.method=false; manualSel.need=false;
-  amt=''; renderAmt(); if(noteEl){noteEl.value='';noteEl.blur();} renderTotals(); 
+  amt=''; renderAmt(); if(noteEl){noteEl.value='';noteEl.blur();} mtotHoldNext=true; renderTotals(); 
   if(el){ el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash');},220); }
-  if(entry.tag==='him'){ burst(['💗','✨','💗','💕','✨','💗'],10); var hc=document.querySelector('.hcharm'); if(hc){hc.classList.remove('hop');void hc.offsetWidth;hc.classList.add('hop');setTimeout(function(){hc.classList.remove('hop');},650);} }
-  else burst(em);
+  if(entry.tag==='him'){ burst(['💗','✨','💗','💕','✨','💗'],10,from); var hc=document.querySelector('.hcharm'); if(hc){hc.classList.remove('hop');void hc.offsetWidth;hc.classList.add('hop');setTimeout(function(){hc.classList.remove('hop');},650);} }
+  else burst(em,6,from);
+  loggedFx(from);
   renderCats(); renderCur();
   if(navigator.vibrate) navigator.vibrate(15);
   showLast(entry, firstToday&&streak()>=2 ? ' · 🔥 day '+streak() : '');
@@ -1182,13 +1425,16 @@ function redoUndo(){
 var lastT=null, lastRef=null, lastExtra='';
 function showLast(e,extra){
   lastRef=e; lastExtra=extra||'';
-  var hd=document.querySelector('header'); if(hd) document.getElementById('last').style.setProperty('--lastTop',(hd.getBoundingClientRect().bottom+6)+'px');
+  /* over the month header, not under it — under it covered Recent ·
+     Insights · Undo (2026-12-03, hers: "can it float higher?") */
+  var hd=document.querySelector('header'); if(hd) document.getElementById('last').style.setProperty('--lastTop',Math.max(hd.getBoundingClientRect().top,6)+'px');
   renderLast();
   document.getElementById('last').classList.add('show');
   armLast();
 }
 function armLast(){clearTimeout(lastT);lastT=setTimeout(hideLast,6000);}
-function hideLast(){document.getElementById('last').classList.remove('show');lastRef=null;lastPick=null;}
+function hideLast(){document.getElementById('last').classList.remove('show');lastRef=null;lastPick=null;
+  if(mtotPend){ var pc=mtotPend; mtotPend=null; setTimeout(function(){ runCount(document.getElementById('mtot'),pc[0],pc[1]); },250); }}
 /* Category fix inside the card: null = closed, '*' = all groups, else the
    group whose subs are showing. Opens on the entry's own group — picking
    the wrong sub next door is the usual slip. */
@@ -1622,7 +1868,56 @@ function saveEdit(id){
    saves where she is with the meal and suggests the Makan place she's at.
    (A separate quick-note box was tried the same day and dropped — logging
    a meal properly is the note.) */
-var mk={tab:'go', q:'', f:'all', here:null, hereAt:0, place:'', wheel:false};
+var mk={tab:'go', q:'', f:'all', here:null, hereAt:0, place:'', wheel:false, draft:[{name:'',price:'',rating:null,rank:null}]};
+/* the order, one dish per row — the same columns as Makan's Log a visit
+   (dish · RM · 💗👍😐👎 · 🏅), so nothing is retyped on the laptop
+   (2026-12-03, hers: "now all under one row only, then i need to retype") */
+var MK_RATE=[['love','💗','loved'],['good','👍','good'],['soso','😐','so-so'],['skip','👎','skip']], MK_MEDAL=['🥇','🥈','🥉'];
+function mkDishSync(){
+  document.querySelectorAll('#mkDishes .mkd-name').forEach(function(i){ var d=mk.draft[+i.dataset.i]; if(d) d.name=i.value; });
+  document.querySelectorAll('#mkDishes .mkd-price').forEach(function(i){ var d=mk.draft[+i.dataset.i]; if(d) d.price=i.value; });
+}
+function mkDishRows(){
+  return mk.draft.map(function(d,i){
+    return '<div class="mkd'+(d.rating?' r-'+d.rating:'')+'">'+
+      '<input class="mkd-name" data-i="'+i+'" value="'+esc(d.name)+'" placeholder="'+(i?'next dish':'What did you have?')+'" autocomplete="off" enterkeyhint="next">'+
+      '<div class="mkd-row">'+
+        '<input class="mkd-price" data-i="'+i+'" value="'+esc(d.price||'')+'" placeholder="RM" inputmode="decimal" autocomplete="off">'+
+        '<span class="mkd-faces">'+MK_RATE.map(function(r){ return '<button type="button" data-mkr="'+r[0]+'" data-i="'+i+'" class="'+(d.rating===r[0]?'on':'')+'" aria-label="'+r[2]+'">'+r[1]+'</button>'; }).join('')+'</span>'+
+        '<button type="button" class="mkd-rank'+(d.rank!=null?' on':'')+'" data-mkk="'+i+'" aria-label="top 3 here">'+(d.rank!=null?MK_MEDAL[d.rank]:'🏅')+'</button>'+
+        (mk.draft.length>1?'<button type="button" class="mkd-x" data-mkx="'+i+'" aria-label="remove">×</button>':'')+
+      '</div></div>';
+  }).join('')+'<button type="button" class="mkd-add" data-mkadd>＋ Add dish</button>';
+}
+function mkDishRedraw(focus){
+  var box=document.getElementById('mkDishes'); if(!box) return;
+  box.innerHTML=mkDishRows();
+  if(focus!=null){ var f=box.querySelector('.mkd-name[data-i="'+focus+'"]'); if(f) f.focus(); }
+}
+function wireMkDishes(){
+  var box=document.getElementById('mkDishes'); if(!box) return;
+  box.addEventListener('click',function(ev){
+    var t=ev.target.closest('button'); if(!t) return;
+    mkDishSync();
+    if(t.hasAttribute('data-mkadd')){ mk.draft.push({name:'',price:'',rating:null,rank:null}); mkDishRedraw(mk.draft.length-1); return; }
+    if(t.dataset.mkr){ var d=mk.draft[+t.dataset.i]; d.rating=d.rating===t.dataset.mkr?null:t.dataset.mkr; mkDishRedraw(); return; }
+    if(t.dataset.mkk!=null){
+      var dk=mk.draft[+t.dataset.mkk];
+      if(dk.rank!=null){ dk.rank=null; mkDishRedraw(); return; }
+      var used=mk.draft.map(function(x){return x.rank;}), free=[0,1,2].filter(function(r){return used.indexOf(r)<0;})[0];
+      if(free==null){ toast('Three medals already — tap one to take it back'); return; }
+      dk.rank=free; mkDishRedraw(); return;
+    }
+    if(t.dataset.mkx!=null){ mk.draft.splice(+t.dataset.mkx,1); mkDishRedraw(); }
+  });
+  box.addEventListener('keydown',function(ev){
+    if(ev.key!=='Enter'||!ev.target.classList.contains('mkd-name')) return;
+    ev.preventDefault(); mkDishSync();
+    var i=+ev.target.dataset.i;
+    if(i<mk.draft.length-1) mkDishRedraw(i+1);
+    else if(mk.draft[i].name.trim()){ mk.draft.push({name:'',price:'',rating:null,rank:null}); mkDishRedraw(i+1); }
+  });
+}
 function makanOpen(){
   openSheet('makan');
   var at=gl.data&&gl.data.uploadedAt?Date.parse(gl.data.uploadedAt):0;
@@ -1693,7 +1988,7 @@ function makanListRedraw(){
 function makanCard(p,km){
   var mark=p.wish?'✦':p.v==='return'?'👍':p.v==='meh'?'😐':'';
   var q=p.ll?p.ll[0]+','+p.ll[1]:p.n+(p.a?' '+p.a:'');
-  var h='<div class="mk-pl"><div class="mk-top"><b>'+esc(p.n)+'</b>'+(p.pet?' 🐾':'')+(mark?' <span>'+mark+'</span>':'')+
+  var h='<div class="mk-pl"><div class="mk-top"><b>'+esc(p.n)+'</b>'+(p.pet?' 🐾':p.nop?' <small class="mk-nop">🚫 no pets</small>':'')+(mark?' <span>'+mark+'</span>':'')+
     '<a class="mk-map" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+'" target="_blank" rel="noopener">'+(km!=null?(km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km')+' ↗':'Map ↗')+'</a></div>';
   // the street or mall she typed, when it's grouped under a neighbourhood
   if(p.g&&p.a&&p.a.toLowerCase().replace(/[^a-z0-9]/g,'')!==p.g.toLowerCase().replace(/[^a-z0-9]/g,'')) h+='<div class="mk-pn" style="font-style:normal">📍 '+esc(p.a)+'</div>';
@@ -1881,11 +2176,11 @@ function makanLanded(p){
   var h;
   if(p.wish){
     h='<div class="mk-wh-place">✧ '+esc(p.n)+'</div>'+
-      '<div class="mk-wh-area">from your want-to-try list'+(area?' · '+esc(area):'')+(p.pet?' · 🐾':'')+'</div>'+
+      '<div class="mk-wh-area">from your want-to-try list'+(area?' · '+esc(area):'')+(p.pet?' · 🐾':p.nop?' · 🚫 no pets':'')+'</div>'+
       (p.want?'<div class="mk-tops"><span class="mk-wh-medal">✧ '+esc(p.want)+'</span></div>':'')+
       (p.note?'<div class="mk-wh-note">“'+esc(p.note)+'”</div>':'');
   } else {
-    var meta=[]; if(area) meta.push(esc(area)); if(p.pet) meta.push('🐾 pet friendly');
+    var meta=[]; if(area) meta.push(esc(area)); if(p.pet) meta.push('🐾 pet friendly'); else if(p.nop) meta.push('🚫 no pets');
     if(p.last) meta.push('last '+new Date(p.last+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
     var top=makanTop(p);
     h='<div class="mk-wh-place">'+whSticker(p)+' '+esc(p.n)+'</div>'+
@@ -1909,7 +2204,8 @@ function whConfetti(){
 function makanLogHtml(){
   var recent=makanEntries.slice().reverse().slice(0,5).map(function(m){
     var d=new Date(m.ts);
-    return '<div class="row"><div class="l"><span class="e">🍜</span><div>'+esc(m.place)+(m.dish?' · '+esc(m.dish):'')+
+    var dl=(m.dishes&&m.dishes.length)?m.dishes.map(function(d){ var f=MK_RATE.filter(function(r){return r[0]===d.rating;})[0]; return (d.rank!=null?MK_MEDAL[d.rank]+' ':'')+d.name+(f?' '+f[1]:''); }).join(', '):m.dish;
+    return '<div class="row"><div class="l"><span class="e">🍜</span><div>'+esc(m.place)+(dl?' · '+esc(dl):'')+
       '<small>'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+
       (m.verdict?' · '+(m.verdict==='return'?'👍 Return':'😐 Meh'):'')+(m.paid===false?' · someone else paid':'')+
       '</small></div></div></div>';
@@ -1918,14 +2214,12 @@ function makanLogHtml(){
   return '<div class="mk-here" id="mkHere">📍 Getting your location…</div>'+
     '<div class="bdh">Place</div>'+
     '<div class="setrow"><input id="mkPlace" list="mkPlaces" placeholder="Where did you eat?" value="'+esc(mk.place)+'" autocomplete="off"><datalist id="mkPlaces">'+names+'</datalist></div>'+
-    '<div class="bdh">Dish (optional)</div>'+
-    '<div class="setrow"><input id="mkDish" placeholder="What did you have?" autocomplete="off"></div>'+
+    '<div class="bdh">Dishes (optional)</div>'+
+    '<div id="mkDishes">'+mkDishRows()+'</div>'+
     '<div class="bdh">Would you return?</div>'+
-    '<div class="seg" id="mkVerdict"><button data-v="">Skip</button><button data-v="return">Return</button><button data-v="meh">Meh</button></div>'+
-    '<div class="bdh">Paid by me</div>'+
-    '<div class="seg" id="mkPaid"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div>'+
+    '<div class="seg" id="mkVerdict"><button data-v="" class="on">Not sure</button><button data-v="return">👍 Return</button><button data-v="meh">😐 Meh</button></div>'+
     '<div class="bdh">Pet friendly?</div>'+
-    '<div class="seg" id="mkPet"><button data-v="" class="on">Not sure</button><button data-v="1">🐾 Yes</button></div>'+
+    '<div class="seg" id="mkPet"><button data-v="" class="on">Not sure</button><button data-v="1">🐾 Yes</button><button data-v="0">🚫 No</button></div>'+
     '<div class="bdh">Note (optional)</div>'+
     '<div class="setrow"><input id="mkNote" placeholder="how was it? who were you with?" autocomplete="off"></div>'+
     '<button class="copybtn" onclick="logMakan()">Log meal</button>'+
@@ -1940,6 +2234,7 @@ function wireMakan(){
     if(near&&inp&&!inp.value){ inp.value=near[0].n; }
     el.textContent=near?'📍 You\'re at '+near[0].n+' — saved with the meal':'📍 Your location is saved with the meal';
   },true);
+  wireMkDishes();
   var vSeg=document.getElementById('mkVerdict');
   if(vSeg) vSeg.addEventListener('click',function(ev){
     if(ev.target.dataset.v===undefined)return;
@@ -1950,31 +2245,32 @@ function wireMakan(){
     if(ev.target.dataset.v===undefined)return;
     tSeg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===ev.target);});
   });
-  var pSeg=document.getElementById('mkPaid');
-  if(pSeg) pSeg.addEventListener('click',function(ev){
-    if(ev.target.dataset.v===undefined)return;
-    pSeg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===ev.target);});
-  });
 }
 function logMakan(){
   var place=((document.getElementById('mkPlace')||{}).value||'').trim();
   if(!place){toast('Enter a place first');return;}
-  var dish=((document.getElementById('mkDish')||{}).value||'').trim();
+  mkDishSync();
+  var dishes=mk.draft.filter(function(d){ return String(d.name||'').trim(); }).map(function(d){
+    var o={name:String(d.name).trim()}, pr=parseFloat(String(d.price||'').replace(/rm/i,'').replace(/,/g,''));
+    if(isFinite(pr)&&pr>0) o.price=Math.round(pr*100)/100;
+    if(d.rating) o.rating=d.rating;
+    if(d.rank!=null) o.rank=d.rank;
+    return o;
+  });
   var vBtn=document.querySelector('#mkVerdict button.on');
   var verdict=(vBtn&&vBtn.dataset.v)?vBtn.dataset.v:null;
-  var pBtn=document.querySelector('#mkPaid button.on');
-  var paid=pBtn?pBtn.dataset.v==='1':true;
   var note=((document.getElementById('mkNote')||{}).value||'').trim();
   var entry={ts:new Date().toISOString(),place:place};
-  if(dish)entry.dish=dish;
+  // dish stays for a laptop that hasn't updated: first dish only, no more comma lists
+  if(dishes.length){ entry.dishes=dishes; entry.dish=dishes[0].name; }
   if(verdict)entry.verdict=verdict;
-  entry.paid=paid;
-  // only ever a yes — Makan marks the place 🐾; unmarking stays on the laptop
+  // 🐾 Yes / 🚫 No mark the place in Makan; Not sure sends nothing
   var tBtn=document.querySelector('#mkPet button.on');
   if(tBtn&&tBtn.dataset.v==='1') entry.pet=true;
+  else if(tBtn&&tBtn.dataset.v==='0') entry.pet=false;
   if(note)entry.note=note;
   if(mk.here&&Date.now()-mk.hereAt<600e3) entry.geo=mk.here.slice();
-  mk.place='';
+  mk.place=''; mk.draft=[{name:'',price:'',rating:null,rank:null}];
   makanEntries.push(entry);
   save(MAKAN_KEY,makanEntries,true);
   schedMakanSync();
@@ -2390,6 +2686,49 @@ function setJump(k){
   var el=document.getElementById('s-'+k), box=document.getElementById('sheetBody');
   if(el&&box) box.scrollTo({top:el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-56,behavior:'smooth'});
 }
+
+/* ── backgrounds (Settings → Background) ── */
+var BGS=[['sky','Pastel sky','🌤','linear-gradient(165deg,#f6ecfb,#fbeaf2 45%,#fbf3dc)'],
+  ['aurora','Aurora','🌈','linear-gradient(120deg,#d8f3e6,#e6dcfb 40%,#fbd9e8 70%,#fcefc8)'],
+  ['bubbles','Bubbles','🫧','radial-gradient(circle at 30% 35%,#fff 0 10%,transparent 30%),linear-gradient(175deg,#efe9fe,#e6f2fd 55%,#fde9f2)'],
+  ['stars','Starry','🌙','linear-gradient(180deg,#ddd3fa,#f3dcef 60%,#fde8dc)'],
+  ['snow','Snowfall','❄️','linear-gradient(180deg,#e2eefd,#efe9fb 55%,#fce6f0)'],
+  ['shuffle','New each day','🎲','conic-gradient(from 30deg,#fbd9e8,#e6dcfb,#d8f3e6,#fcefc8,#fbd9e8)']];
+function bgNow(){
+  var b=cfg.bg||'sky';
+  if(b==='shuffle'){ var d=new Date(), n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5); b=['sky','aurora','bubbles','stars','snow'][n%5]; }
+  return b;
+}
+function paintSky(){
+  var b=bgNow(), sky=document.getElementById('sky'); if(!sky) return;
+  document.documentElement.dataset.bg=b;
+  var R=function(a,z){return a+Math.random()*(z-a);}, h='';
+  if(b==='sky'){
+    [['8%','14%','#c3b1f3',11,0],['86%','20%','#e9a9d9',14,1.2],['72%','44%','#f2c94c',9,2.1],['14%','58%','#e9a9d9',10,.6],['92%','70%','#c3b1f3',12,2.8],['40%','8%','#f2adc4',8,1.7]]
+      .forEach(function(t){ h+='<i style="left:'+t[0]+';top:'+t[1]+';color:'+t[2]+';font-size:'+t[3]+'px;animation-delay:'+t[4]+'s">✦</i>'; });
+  } else if(b==='aurora'){
+    [['4%','linear-gradient(90deg,#9fe3c4,#c7b2fa,#f6a5c8,#fcd58a)',19],['36%','linear-gradient(90deg,#f6a5c8,#b2c8fa,#9fe3c4)',23],['66%','linear-gradient(90deg,#fcd58a,#f6a5c8,#c7b2fa)',27]]
+      .forEach(function(r,i){ h+='<div class="rb" style="top:'+r[0]+';background:'+r[1]+';--d:'+r[2]+'s;animation-delay:-'+(i*5)+'s"></div>'; });
+    for(var i=0;i<5;i++) h+='<i style="left:'+R(5,95)+'%;top:'+R(5,90)+'%;color:#fff;font-size:'+R(8,13)+'px;animation-delay:'+R(0,3)+'s">✦</i>';
+  } else if(b==='bubbles'){
+    for(var i=0;i<15;i++){ var sz=R(34,110); h+='<span class="bb" style="left:'+R(-5,90)+'%;width:'+sz+'px;height:'+sz+'px;--d:'+R(16,30)+'s;--dl:-'+R(0,30)+'s"></span>'; }
+  } else if(b==='stars'){
+    h+='<div class="moon"></div>';
+    for(var i=0;i<26;i++) h+='<span class="dot" style="left:'+R(2,98)+'%;top:'+R(2,80)+'%;--d:'+R(2.5,5.5)+'s;--dl:-'+R(0,5)+'s;transform:scale('+R(.6,1.4)+')"></span>';
+    for(var i=0;i<9;i++) h+='<i style="left:'+R(5,95)+'%;top:'+R(5,85)+'%;color:'+['#f2c94c','#e58fc0','#a98be8'][i%3]+';font-size:'+R(11,18)+'px;animation-delay:'+R(0,3)+'s">✦</i>';
+    h+='<span class="shoot" style="left:70%;top:12%;--dl:1.5s"></span><span class="shoot" style="left:40%;top:30%;--dl:6s"></span>';
+  } else if(b==='snow'){
+    for(var i=0;i<32;i++) h+='<span class="fl" style="left:'+R(0,100)+'%;font-size:'+R(10,24)+'px;opacity:'+R(.75,1)+';--d:'+R(10,20)+'s;--dl:-'+R(0,20)+'s">'+(i%3?'•':'❄')+'</span>';
+  }
+  sky.innerHTML=h;
+}
+function setBg(k){ cfg.bg=k; save(CKEY,cfg); paintSky(); document.querySelectorAll('.bgpick button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k);}); }
+function bgPickHtml(){
+  var cur=cfg.bg||'sky';
+  return '<div class="bdh" id="s-bg">Background</div><div class="bgpick">'+BGS.map(function(b){
+    return '<button data-k="'+b[0]+'" class="'+(b[0]===cur?'on':'')+'" onclick="setBg(\''+b[0]+'\')"><i style="background:'+b[3]+'">'+b[2]+'</i>'+b[1]+'</button>';
+  }).join('')+'</div>';
+}
 function setHtml(){
   var catRows=cfg.cats.map(function(c,i){
     return '<div class="setrow" style="margin-top:10px"><input data-t="cat" data-i="'+i+'" data-f="e" value="'+esc(c.e)+'" style="flex:0 0 48px;text-align:center">'+
@@ -2411,6 +2750,7 @@ function setHtml(){
   var jumps=[['budget','Budget'],['lim','Limits'],['travel','Travel'],['acc','Accounts'],['cats','Groups'],['sync','Sync'],['data','Data']];
   return '<h2>Settings<button class="x" onclick="closeSheet()">✕</button></h2>'+
     '<div class="sjump">'+jumps.map(function(j){return '<button onclick="setJump(\''+j[0]+'\')">'+j[1]+'</button>';}).join('')+'</div>'+
+    bgPickHtml()+
     '<div class="bdh" id="s-budget">Monthly everyday budget (RM)</div>'+
     '<div class="mini" style="text-align:left;margin:-4px 0 8px">Travel, Installments (plans worth RM 1,000+) and Exceptional (a single spend of RM 1,000+) aren\'t counted — set this to your Wealth OS Lifestyle Budget.</div>'+
     '<div class="setrow"><input id="budgetInp" type="number" inputmode="numeric" value="'+(cfg.budget||'')+'" placeholder="e.g. 8000"></div>'+
@@ -3519,7 +3859,7 @@ function showUpdateBanner(v){
 }
 setTimeout(function(){ lastUpdCheck=Date.now(); checkUpdate(); },1500);
 
-setStep('amt');renderCur();fxAuto();renderMethods();renderNeed();renderCats();renderKeys();renderAmt();renderTotals();
+paintSky();setStep('amt');renderCur();fxAuto();renderMethods();renderNeed();renderCats();renderKeys();renderAmt();renderTotals();
 
 // ask the browser not to evict our storage under pressure (iOS ignores, Chrome honors)
 if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
