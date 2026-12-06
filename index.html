@@ -684,7 +684,7 @@
 
 <script>
 "use strict";
-var APP_VERSION='2026-12-03j'; /*APPVER:2026-12-03j*/
+var APP_VERSION='2026-12-05a'; /*APPVER:2026-12-05a*/
 /* Categories are groups with optional sub-categories. An entry stores the
    group in `cat` (so every total, and the suite reading the gist, still
    rolls up by group) and the sub in `sub`. A group with no subs logs
@@ -3622,26 +3622,28 @@ function glanceHtml(){
        '<div class="gl-bar"><i style="width:'+Math.max(2,Math.min(100,fi.fullPct||0))+'%"></i></div>'+
        '<div class="gl-sub">total goal '+Math.round(fi.fullPct||0)+'% · before-55 goal '+Math.round(fi.bridgePct||0)+'%'+(fi.age?' · free at '+fi.age:'')+'</div></div>';
   }
-  var p=aos.perf, m=aos.month, mon=new Date().toLocaleDateString('en-GB',{month:'short'});
-  h+='<div class="gl-tiles'+(gl.reveal?'':' gl-hush')+'" onclick="gl.reveal=!gl.reveal;glanceRedraw()">'+
-     '<div class="gl-tile"><div class="gl-k">My investments</div><b>'+(p?glPct(p.r):'—')+'</b><small>'+
-       (p?(p.bench!=null?'S&amp;P 500 '+glPct(p.bench)+' · ':'')+'since '+esc(String(p.since||'').split(' ')[0]):'')+'</small></div>'+
-     '<div class="gl-tile"><div class="gl-k">Left to invest, '+mon+'</div><b>'+(m?glRM(m.remaining):'—')+'</b><small>'+
-       (m?'of '+glRM(m.budget)+' this month':'')+'</small></div></div>'+
-     '<div class="mini" style="margin-top:4px">'+(gl.reveal?'tap to hide':'tap to show amounts')+'</div>';
-  /* one row per kind (eight long rows read as a wall): the lanes' top-up
-     suggestions as names only — amounts stay on the laptop — and the
-     month's to-dos as counts; anything else AOS asks of her as is */
+  /* Same as the Mac (2026-12-05): no investments / left-to-invest tiles,
+     and everything Allocation OS asks is ONE row — tap it for the list.
+     Amounts stay on the laptop. */
   var laneTU=function(t){ return t.indexOf('cannot fund it · top up RM')>=0; };
-  var rows=(aos.needsYou||[]).filter(function(t){return !laneTU(t);}).map(function(t){return [t,'AOS'];});
+  var aItems=[], pAge=aos.pricesAt?(Date.now()-new Date(aos.pricesAt).getTime()):0, q=aos.quotes||{}, nStale=(q.stale||0)+(q.missing||0);
+  if(pAge>48*3600e3) aItems.push('Prices are '+Math.floor(pAge/864e5)+' days old');
+  else if(nStale) aItems.push(nStale+' price'+(nStale===1?' is':'s are')+' over 2 days old');
+  (aos.needsYou||[]).filter(function(t){return !laneTU(t);}).forEach(function(t){ aItems.push(t.replace(/RM ?[\d,.]+/g,'RM …')); });
   var tus=(aos.topUps||[]), nTU=(aos.needsYou||[]).filter(laneTU).length;
-  if(tus.length) rows.push(['Top up: '+tus.map(function(t){return t.ticker;}).join(' · '),'AOS']);
-  else if(nTU) rows.push([nTU+' top-up'+(nTU===1?'':'s')+' suggested','AOS']);
+  if(tus.length) aItems.push('Top up: '+tus.map(function(t){return t.ticker;}).join(' · '));
+  else if(nTU) aItems.push(nTU+' top-up'+(nTU===1?'':'s')+' suggested');
   var na=(aos.todo||[]).length, nw=(wos.todo||[]).length;
-  if(na||nw) rows.push(['Monthly to-do: '+[na?na+' in AOS':'',nw?nw+' in WOS':''].filter(Boolean).join(' · '),na?'AOS':'WOS']);
-  h+='<div class="bdh">Needs you</div>'+(rows.length?rows.slice(0,10).map(function(r){
-    return '<div class="row" style="align-items:flex-start"><div class="l" style="align-items:flex-start"><span class="gl-dot" style="background:'+(r[1]==='AOS'?'#e39ab4':'#c79ad8')+'"></span><div'+(/RM /.test(r[0])&&!gl.reveal?' style="filter:blur(5px)"':'')+'>'+esc(r[0])+'</div></div><small style="color:var(--ink3);margin-left:8px">'+r[1]+'</small></div>';
-  }).join('')+(rows.length>10?'<div class="mini">+'+(rows.length-10)+' more on the laptop</div>':''):'<div class="mini" style="text-align:left">Nothing waiting ✦</div>');
+  if(na) aItems.push('Monthly to-do: '+na+' in AOS');
+  var rows=[];
+  if(aItems.length) rows.push([aItems.length+' waiting in Allocation OS','AOS',aItems]);
+  if(nw) rows.push(['Monthly to-do: '+nw+' in WOS','WOS']);
+  h+='<div class="bdh">Needs you</div>'+(rows.length?rows.map(function(r){
+    var head='<div class="l" style="align-items:flex-start"><span class="gl-dot" style="background:'+(r[1]==='AOS'?'#e39ab4':'#c79ad8')+'"></span><div>'+esc(r[0])+(r[2]?' <small style="color:var(--ink3)">'+(gl.aosOpen?'▴':'▾')+'</small>':'')+'</div></div><small style="color:var(--ink3);margin-left:8px">'+r[1]+'</small>';
+    if(!r[2]) return '<div class="row" style="align-items:flex-start">'+head+'</div>';
+    return '<div class="row" style="align-items:flex-start;cursor:pointer" onclick="gl.aosOpen=!gl.aosOpen;glanceRedraw()">'+head+'</div>'+
+      (gl.aosOpen?'<div class="mini" style="text-align:left;margin:-2px 0 8px 16px;line-height:1.6">'+r[2].map(function(t){return '• '+esc(t);}).join('<br>')+'</div>':'');
+  }).join(''):'<div class="mini" style="text-align:left">Nothing waiting ✦</div>');
   var tu=aos.topUps||[];
   h+='<div class="bdh">Add for your Mac</div>'+
      '<div class="seg" style="margin:4px 0 6px"><button class="'+(gl.add==='wish'?'on':'')+'" onclick="gl.add=\'wish\';glanceRedraw()">Wish</button><button class="'+(gl.add==='topup'?'on':'')+'" onclick="gl.add=\'topup\';glanceRedraw()">Top-up</button></div>'+
