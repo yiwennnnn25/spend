@@ -246,13 +246,14 @@
   .nudge{margin:0 16px 7px;background:var(--want-bg);border:1px solid var(--line);border-radius:12px;
     padding:9px 12px;font-size:12px;color:var(--ink);display:none;cursor:pointer;box-shadow:var(--shadow);text-align:center}
   .nudge b{color:var(--want)}
-  /* the after-log card floats over the month header for six seconds —
-     below it covered the keys, then Recent · Insights · Undo */
+  /* the after-log card floats just under the Recent · Insights · Undo row
+     for six seconds, over the empty amount */
   .last{position:fixed;left:50%;top:var(--lastTop,96px);transform:translateX(-50%) translateY(-12px);
     width:calc(100% - 28px);max-width:492px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:10px 12px;opacity:0;pointer-events:none;transition:.25s;z-index:40;
     box-shadow:0 6px 20px rgba(60,45,90,.22)}
   .last.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  body:has(.last.show) .amt.zero > span{visibility:hidden} /* no half-covered 0.00 behind the card */
   .ltop{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
   .ltop .x{margin-left:auto}
   .lchips{display:flex;gap:6px;margin-top:8px;align-items:center}
@@ -550,6 +551,7 @@
     box-shadow:0 8px 20px -8px rgba(199,138,200,.8);animation:logged 1s ease-out forwards}
   @keyframes logged{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.05)}
     70%{opacity:1;transform:translate(-50%,-22px) scale(1)}100%{opacity:0;transform:translate(-50%,-40px) scale(.96)}}
+  .mtot.up{font-size:32px;color:var(--ink)} /* the trend ▲ .up class would shrink it to 11px */
   .mtot.up .mnum{display:inline-block;animation:bump .35s cubic-bezier(.3,1.8,.5,1) .6s}
   .bar.glow > i{box-shadow:0 0 12px rgba(233,169,217,.9)}
   .bar.glow > i::after{animation:sheen .9s ease-out 2}
@@ -642,7 +644,7 @@
     <button class="gear" onclick="openSheet('set')" aria-label="Settings">⚙<span id="cloud"></span></button>
   </div>
 
-  <div class="amt zero num" id="amt" onclick="toAmount()"><small>RM</small>0</div>
+  <div class="amt zero num" id="amt" onclick="toAmount()"><small>RM</small>0.00</div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4a7c0"/><stop offset="1" stop-color="#d98bd0"/></linearGradient></defs></svg>
   <div class="himpill" onclick="toggleHim()">💗 for him · tap to cancel</div>
   <div class="curpill" id="curpill" style="display:none"></div>
@@ -684,7 +686,7 @@
 
 <script>
 "use strict";
-var APP_VERSION='2026-12-05a'; /*APPVER:2026-12-05a*/
+var APP_VERSION='2026-12-22b'; /*APPVER:2026-12-22b*/
 /* Categories are groups with optional sub-categories. An entry stores the
    group in `cat` (so every total, and the suite reading the gist, still
    rolls up by group) and the sub in `sub`. A group with no subs logs
@@ -920,17 +922,10 @@ function streak(){
    first paint) and the bar under it shimmers once */
 var mtotShown=null, mtotRaf=0;
 function countUp(el,to){
-  var lc=document.getElementById('last'), held=mtotHoldNext||(lc&&lc.classList.contains('show')); mtotHoldNext=false;
-  if(mtotPend&&held&&Math.round(to)===Math.round(mtotPend[1])){ el.querySelector('.mnum').textContent=fmt(mtotPend[0]); return; } // a repaint while waiting
-  var from=mtotPend?mtotPend[0]:mtotShown; mtotShown=to; mtotPend=null;
+  var from=mtotShown; mtotShown=to;
   if(from===null||to<=from||Math.round(to)===Math.round(from)||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var num=el.querySelector('.mnum');
-  /* the tap-to-fix card sits over the header right after a log — hold the
-     old number and climb once the card goes away, so she sees it */
-  if(held){ num.textContent=fmt(from); mtotPend=[from,to]; return; }
   runCount(el,from,to);
 }
-var mtotPend=null, mtotHoldNext=false; // logExpense sets it: the card opens right after this paint
 function runCount(el,from,to){
   var num=el.querySelector('.mnum'); if(!num) return;
   var t0=performance.now(), D=900;
@@ -1120,10 +1115,22 @@ function renderCur(){
   p.innerHTML='<button class="'+(fxOn()?'':'on')+'" onclick="setCur(false)">RM</button>'+
     '<button class="'+(fxOn()?'on':'')+'" onclick="setCur(true)">'+curSym(cfg.fx.c)+' '+esc(cfg.fx.c)+'</button>';
 }
+/* Digits fill from the cents side, no point to press: 1250 → 12.50.
+   Currencies that have no cents in use take the digits as whole numbers.
+   Switching currency keeps the digits and only moves the point. */
+var NOCENTS={JPY:1,KRW:1,IDR:1,VND:1,TWD:1};
+function wholeCur(){ return fxOn()&&!!NOCENTS[cfg.fx.c]; }
+function amtDigits(){ return amt.replace('.','').replace(/^0+/,''); }
+function amtFrom(d){
+  if(d===''||wholeCur()) return d;
+  while(d.length<3) d='0'+d;
+  return d.slice(0,-2)+'.'+d.slice(-2);
+}
 function renderAmt(){
+  amt=amtFrom(amtDigits());
   var el=document.getElementById('amt');
   var fx=fxOn(), v=parseFloat(amt)||0;
-  el.innerHTML='<span><small>'+(fx?curSym(cfg.fx.c):'RM')+'</small>'+(amt===''?'0':amt)+'</span>'+
+  el.innerHTML='<span><small>'+(fx?curSym(cfg.fx.c):'RM')+'</small>'+(amt===''?(wholeCur()?'0':'0.00'):amt)+'</span>'+
     (fx?'<span class="amtfx">≈ RM '+fmt2(toRM(v))+'<small class="fxage">1 '+esc(cfg.fx.c)+' = RM '+cfg.fx.r+(cfg.fx.t?' · '+fxAge(cfg.fx.t):'')+'</small></span>':'');
   el.classList.toggle('zero', amt==='');
   renderPend(); // ✓ Log wakes up once a picked category has an amount
@@ -1279,8 +1286,8 @@ function logPend(){
 }
 function renderKeys(){
   var k=document.getElementById('keys');k.innerHTML='';
-  ['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(function(t){
-    var b=document.createElement('button');b.className='key'+(t==='⌫'||t==='.'?' act':'');b.textContent=t;
+  ['1','2','3','4','5','6','7','8','9','00','0','⌫'].forEach(function(t){
+    var b=document.createElement('button');b.className='key'+(t==='⌫'||t==='00'?' act':'');b.textContent=t;
     b.onclick=function(){press(t);};
     b.addEventListener('pointerdown',function(){ b.classList.add('tap'); setTimeout(function(){ b.classList.remove('tap'); },160); });
     if(t==='1'){ // the balloon is its own button above the key, so it never eats a 1
@@ -1323,13 +1330,10 @@ function loggedFx(r){
 
 function press(t){
   if(lastRef&&!lastPick) hideLast(); // typing the next amount = moved on
-  if(t==='⌫'){ amt=amt.slice(0,-1); }
-  else if(t==='.'){ if(amt.indexOf('.')<0) amt=(amt===''?'0':amt)+'.'; }
-  else {
-    if(amt.indexOf('.')>=0 && amt.split('.')[1].length>=2) return;
-    if(amt==='0') amt=t; else amt+=t;
-    if(amt.replace('.','').length>7) amt=amt.slice(0,-1);
-  }
+  var d=amtDigits();
+  d=t==='⌫'?d.slice(0,-1):(d+t).replace(/^0+/,'');
+  if(d.length>8) return;
+  amt=amtFrom(d);
   renderAmt();
   amtJoy(t!=='⌫');
 }
@@ -1384,7 +1388,7 @@ function logExpense(cat,sub,el){
   try{ localStorage.setItem(LASTLOG_KEY,entry.id); }catch(_){}
   save(CKEY,cfg); // what she logged with becomes the starting point for a category it hasn't learned yet
   manualSel.method=false; manualSel.need=false;
-  amt=''; renderAmt(); if(noteEl){noteEl.value='';noteEl.blur();} mtotHoldNext=true; renderTotals(); 
+  amt=''; renderAmt(); if(noteEl){noteEl.value='';noteEl.blur();} renderTotals();
   if(el){ el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash');},220); }
   if(entry.tag==='him'){ burst(['💗','✨','💗','💕','✨','💗'],10,from); var hc=document.querySelector('.hcharm'); if(hc){hc.classList.remove('hop');void hc.offsetWidth;hc.classList.add('hop');setTimeout(function(){hc.classList.remove('hop');},650);} }
   else burst(em,6,from);
@@ -1425,16 +1429,15 @@ function redoUndo(){
 var lastT=null, lastRef=null, lastExtra='';
 function showLast(e,extra){
   lastRef=e; lastExtra=extra||'';
-  /* over the month header, not under it — under it covered Recent ·
-     Insights · Undo (2026-12-03, hers: "can it float higher?") */
-  var hd=document.querySelector('header'); if(hd) document.getElementById('last').style.setProperty('--lastTop',Math.max(hd.getBoundingClientRect().top,6)+'px');
+  /* just under Recent · Insights · Undo, over the empty amount: the month
+     total and all the buttons stay in view (2026-12-22, hers) */
+  var sb=document.querySelector('.spbar'); if(sb) document.getElementById('last').style.setProperty('--lastTop',Math.max(sb.getBoundingClientRect().bottom+8,6)+'px');
   renderLast();
   document.getElementById('last').classList.add('show');
   armLast();
 }
 function armLast(){clearTimeout(lastT);lastT=setTimeout(hideLast,6000);}
-function hideLast(){document.getElementById('last').classList.remove('show');lastRef=null;lastPick=null;
-  if(mtotPend){ var pc=mtotPend; mtotPend=null; setTimeout(function(){ runCount(document.getElementById('mtot'),pc[0],pc[1]); },250); }}
+function hideLast(){document.getElementById('last').classList.remove('show');lastRef=null;lastPick=null;}
 /* Category fix inside the card: null = closed, '*' = all groups, else the
    group whose subs are showing. Opens on the entry's own group — picking
    the wrong sub next door is the usual slip. */
@@ -1785,7 +1788,10 @@ function splitInstallments(id){
      place in it, and what the original purchase cost. Wealth OS reassembles
      the whole purchase from this — otherwise a RM4,000 buy split 12 ways
      never clears its RM1,000 exceptional-expense threshold. */
-  var gid=genId(), note=(e.note||'').trim(), rows=[];
+  /* the note box as typed (she edits it and taps Split without Save), and
+     never a leftover "1/12" from a hand-typed plan — each part adds its own */
+  var nEl=document.getElementById('edNote');
+  var gid=genId(), note=String(nEl?nEl.value:(e.note||'')).replace(/\s*\d+\s*\/\s*\d+\s*$/,'').trim(), rows=[];
   var tot=total/100, firstTs=base.toISOString(), desc=note||shortLabel(e);
   for(var i=0;i<n;i++){
     var part={id:genId(), amt:(i===n-1?last:per)/100, cat:e.cat, e:e.e, method:e.method,
@@ -3027,7 +3033,7 @@ function activePlans(){
     .sort(function(a,b){ return (a.next||0)-(b.next||0); });
 }
 function planParts(e){ var k=planKey(e); return k?entries.filter(function(x){return planKey(x)===k;}):[e]; }
-function planDesc(e){ return (e.inst&&e.inst.desc)||String(e.note||'').replace(/\s*\d+\/\d+\s*$/,'')||shortLabel(e); }
+function planDesc(e){ return String((e.inst&&e.inst.desc)||e.note||'').replace(/(\s*\d+\s*\/\s*\d+)+\s*$/,'').trim()||shortLabel(e); }
 function refileList(){
   var seen={};
   return entries.filter(function(e){
