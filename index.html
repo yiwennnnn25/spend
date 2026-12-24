@@ -508,9 +508,12 @@
      few twinkles behind everything; glossy keys that light up under the
      finger; the amount in a lavender→pink→butter gradient that bounces
      as you type; each group tile its own pastel; a sheen on Next and Log. ══ */
-  html{background:linear-gradient(165deg,#f6ecfb 0%,#fbeaf2 42%,#fdf1ec 72%,#fbf3dc 100%);background-color:#f7eaed}
-  body{background:transparent}
-  #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  /* the iPhone's status bar takes the body's plain colour (white if there is
+     none), so body carries --top, the colour along the picture's top edge.
+     html must stay bare: with a background of its own, body's would cover #sky */
+  html{--top:#e9dcf9;--sk:none;background:none}
+  body{background:var(--top)}
+  #sky{position:fixed;inset:0;z-index:-1;background:var(--sk);pointer-events:none;overflow:hidden}
   #sky::before{content:'';position:absolute;width:340px;height:340px;left:-120px;top:22%;border-radius:50%;
     background:radial-gradient(circle,rgba(195,177,243,.35),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
   #sky::after{content:'';position:absolute;width:300px;height:300px;right:-110px;bottom:8%;border-radius:50%;
@@ -552,7 +555,6 @@
   /* ══ backgrounds she can pick (Settings → Background, 2026-12-03: "a bit
      bored of the background"). html[data-bg] sets the wash, #sky holds the
      moving parts. Only transform/opacity animate — cheap on the phone. ══ */
-  html[data-bg="snow"]{background:linear-gradient(180deg,#dbe8fc 0%,#ebe4fb 50%,#fbe3ee 100%)}
   #sky .fl{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px #9fb6ee,0 0 8px rgba(130,150,230,.8);animation:fall var(--d,14s) linear infinite;animation-delay:var(--dl,0s)}
   @keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(22px,55vh) rotate(180deg)}100%{transform:translate(-8px,112vh) rotate(360deg)}}
   html[data-bg="snow"] #sky::before{background:radial-gradient(circle,rgba(170,205,240,.35),transparent 70%)}
@@ -609,21 +611,24 @@
      --nv bottom bar · --on its lit room · --go the main button ══ */
   html{--hi:#4a3450;--hs:#6b5672;--ki:#4a3450;--ac:#a2447f;--tl:rgba(255,253,254,.84);--tb:rgba(255,255,255,.9);
     --bf:linear-gradient(90deg,#c3a4ea,#ee9fc4);--bt:rgba(255,255,255,.85);--nv:rgba(255,251,253,.93);--on:#f1dcf1}
-  html[data-bg="sky"]{background:linear-gradient(180deg,#e9dcf9,#fbdfeb 45%,#fcecc9)}
-  html[data-bg="paint"]{background:linear-gradient(180deg,#8fb2f2,#c9cdf5 38%,#e9c6de);--hi:#2e2c56;--hs:#3f3f6b;--ki:#34325c;--ac:#74316a;--bf:linear-gradient(90deg,#8386dc,#f3a5bd);--on:#e8daf3}
-  html[data-bg="silk"]{background:#6a2a3e;--hi:#fff3ea;--hs:#f3dcd6;--ki:#4b1c2c;--ac:#ffe9d6;--bf:linear-gradient(90deg,#e9a7a0,#f4d3a2);--bt:rgba(255,240,232,.28);--tl:rgba(255,248,243,.94);--nv:rgba(255,248,244,.94);--on:#f0d3cf}
-  html[data-bg="leaf"]{background:#faeee0;--hi:#46362e;--hs:#66503f;--ki:#46362e;--ac:#9a4f3f;--bf:linear-gradient(90deg,#cf9078,#ddb57e);--on:#f3e1d0;--nv:rgba(255,251,244,.93)}
-  html[data-bg="hills"]{background:linear-gradient(180deg,#f6eedd,#cfd8c2 60%,#8fa68d);--hi:#2f3d33;--hs:#4b5a49;--ki:#2f3d33;--ac:#3c5f46;--bf:linear-gradient(90deg,#7f9d7c,#d8b77c);--on:#dfe6d3;--nv:rgba(252,251,243,.94)}
-  html[data-bg="peony"]{background:linear-gradient(180deg,#fff6f0,#fbe3df);--hi:#4c2f38;--hs:#75505b;--ki:#4c2f38;--ac:#a23f5c;--bf:linear-gradient(90deg,#d9808f,#edb9a0);--tl:rgba(255,252,251,.88);--on:#f8dcdc}
-  html[data-bg="dusk"]{background:linear-gradient(180deg,#3b3a72,#7a5f9c 34%,#e3a9b8 60%,#b98ab0);--hi:#fff5ee;--hs:#efe3f4;--ki:#43305c;--ac:#fff3e6;--bf:linear-gradient(90deg,#f0a6b8,#ffd9b0);--bt:rgba(255,245,250,.30);--on:#efd5e2}
-  html[data-bg="bubbles"]{background:linear-gradient(180deg,#fdf4e9,#f5dfe7 50%,#ebdeee);--ac:#a04a74;--bf:linear-gradient(90deg,#c99adf,#f5aab0)}
-  html[data-bg="snow"]{--hi:#3b3f63;--hs:#565b82;--ki:#3f3f66;--ac:#5c5fa8;--bf:linear-gradient(90deg,#9fb6ee,#d3a9e6);--on:#dfe4fa}
+  html[data-bg="sky"]{--top:#f6defe;--sk:linear-gradient(180deg,#e9dcf9,#fbdfeb 45%,#fcecc9);}
+  html[data-bg="paint"]{--top:#9db8f6;--sk:linear-gradient(180deg,#8fb2f2,#c9cdf5 38%,#e9c6de);--hi:#2e2c56;--hs:#3f3f6b;--ki:#34325c;--ac:#74316a;--bf:linear-gradient(90deg,#8386dc,#f3a5bd);--on:#e8daf3}
+  html[data-bg="silk"]{--top:#80394a;--sk:#6a2a3e;--hi:#fff3ea;--hs:#f3dcd6;--ki:#4b1c2c;--ac:#ffe9d6;--bf:linear-gradient(90deg,#e9a7a0,#f4d3a2);--bt:rgba(255,240,232,.28);--tl:rgba(255,248,243,.94);--nv:rgba(255,248,244,.94);--on:#f0d3cf}
+  html[data-bg="leaf"]{--top:#f0e3d6;--sk:#faeee0;--hi:#46362e;--hs:#66503f;--ki:#46362e;--ac:#9a4f3f;--bf:linear-gradient(90deg,#cf9078,#ddb57e);--on:#f3e1d0;--nv:rgba(255,251,244,.93)}
+  html[data-bg="hills"]{--top:#f6edde;--sk:linear-gradient(180deg,#f6eedd,#cfd8c2 60%,#8fa68d);--hi:#2f3d33;--hs:#4b5a49;--ki:#2f3d33;--ac:#3c5f46;--bf:linear-gradient(90deg,#7f9d7c,#d8b77c);--on:#dfe6d3;--nv:rgba(252,251,243,.94)}
+  html[data-bg="peony"]{--top:#f7e0de;--sk:linear-gradient(180deg,#fff6f0,#fbe3df);--hi:#4c2f38;--hs:#75505b;--ki:#4c2f38;--ac:#a23f5c;--bf:linear-gradient(90deg,#d9808f,#edb9a0);--tl:rgba(255,252,251,.88);--on:#f8dcdc}
+  html[data-bg="dusk"]{--top:#7b70b5;--sk:linear-gradient(180deg,#3b3a72,#7a5f9c 34%,#e3a9b8 60%,#b98ab0);--hi:#fff5ee;--hs:#faf4fc;--ki:#43305c;--ac:#fff3e6;--bf:linear-gradient(90deg,#f0a6b8,#ffd9b0);--bt:rgba(255,245,250,.30);--on:#efd5e2}
+  html[data-bg="bubbles"]{--top:#fffff6;--sk:linear-gradient(180deg,#fdf4e9,#f5dfe7 50%,#ebdeee);--ac:#a04a74;--bf:linear-gradient(90deg,#c99adf,#f5aab0)}
+  html[data-bg="snow"]{--top:#dbe8fc;--sk:linear-gradient(180deg,#dbe8fc 0%,#ebe4fb 50%,#fbe3ee 100%);--hi:#3b3f63;--hs:#565b82;--ki:#3f3f66;--ac:#5c5fa8;--bf:linear-gradient(90deg,#9fb6ee,#d3a9e6);--on:#dfe4fa}
   /* bottom-anchored: a short phone loses sky, never the scene */
-  #sky .pic{position:absolute;inset:0;background-size:cover;background-position:50% 100%}
+  #sky .pic{position:absolute;inset:0;background-size:100% 100%,cover;background-position:0 0,50% 100%} /* top edge melts into the status bar's colour */
   html:not([data-bg="sky"]):not([data-bg="snow"]) #sky::before,html:not([data-bg="sky"]):not([data-bg="snow"]) #sky::after{display:none}
   #sky i{opacity:.9}
 
   header{margin:6px 22px 0;padding:6px 0 4px;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+  /* iOS blurs the strip just under the clock: start the header below it */
+  @media (min-height:691px){header{margin-top:18px}}
+  html[data-bg="dusk"] header,html[data-bg="dusk"] .amt::after{text-shadow:0 1px 6px rgba(62,44,104,.5)}
   .htop{align-items:center}
   .month{font-size:14px;font-weight:550;letter-spacing:0;text-transform:none;color:var(--hs)}
   .month.over{color:var(--hi);font-weight:700}
@@ -778,7 +783,7 @@
 
 <script>
 "use strict";
-var APP_VERSION='2026-12-22d'; /*APPVER:2026-12-22d*/
+var APP_VERSION='2026-12-24a'; /*APPVER:2026-12-24a*/
 /* Categories are groups with optional sub-categories. An entry stores the
    group in `cat` (so every total, and the suite reading the gist, still
    rolls up by group) and the sub in `sub`. A group with no subs logs
@@ -2795,7 +2800,6 @@ function foldH(k,ico,name,sub){ return '<div class="sfold'+(setOpen[k]?' on':'')
    Bubbles and Starry became Soft bubbles and Dusk moon. */
 var BGS=[['sky','Pastel sky'],['paint','Painted clouds'],['silk','Rosewood silk'],['leaf','Leaf shadows'],['hills','Misty hills'],
   ['peony','Peony'],['dusk','Dusk moon'],['bubbles','Soft bubbles'],['snow','Snowfall'],['shuffle','New each day']];
-var BG_TINT={sky:'#e9dcf9',paint:'#8fb2f2',silk:'#5a2034',leaf:'#fbf3e6',hills:'#f6eedd',peony:'#fdf3ee',dusk:'#3b3a72',bubbles:'#fdf4e9',snow:'#dbe8fc'};
 function bgPick(){ var b=cfg.bg||'sky'; b={aurora:'paint',stars:'dusk'}[b]||b; return BGS.some(function(x){return x[0]===b;})?b:'sky'; }
 function bgNow(){
   var b=bgPick();
@@ -2807,12 +2811,12 @@ function paintSky(){
   var b=bgNow(), sky=document.getElementById('sky'); if(!sky) return;
   bgShown=b;
   document.documentElement.dataset.bg=b;
-  var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=BG_TINT[b];
+  var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content=getComputedStyle(document.documentElement).getPropertyValue('--top').trim();
   var R=function(a,z){return a+Math.random()*(z-a);}, h='', i;
   if(b==='snow'){
     for(i=0;i<32;i++) h+='<span class="fl" style="left:'+R(0,100)+'%;font-size:'+R(10,24)+'px;opacity:'+R(.75,1)+';--d:'+R(10,20)+'s;--dl:-'+R(0,20)+'s">'+(i%3?'•':'❄')+'</span>';
   } else {
-    h='<div class="pic" style="background-image:url(bg/'+b+'.jpg)"></div>';
+    h='<div class="pic" style="background-image:linear-gradient(var(--top),transparent 20px),url(bg/'+b+'.jpg?2)"></div>';
     var tw=b==='sky'?[['8%','20%','#c3b1f3',12,0],['88%','24%','#e9a9d9',14,1.2],['76%','36%','#f2c94c',9,2.1],['13%','37%','#e9a9d9',10,.6],['94%','9%','#c3b1f3',11,2.8]]
       :b==='paint'||b==='dusk'?[['9%','19%','#fff',12,0],['90%','22%','#fff',13,1.3],['80%','31%','#fff',9,2.2],['14%','33%','#fff',9,.7],['62%','19%','#fff',8,1.8],['37%','20%','#fff',8,2.9]]:[];
     tw.forEach(function(t){ h+='<i style="left:'+t[0]+';top:'+t[1]+';color:'+t[2]+';font-size:'+t[3]+'px;animation-delay:'+t[4]+'s">✦</i>'; });
@@ -2826,7 +2830,7 @@ function bgName(){ var k=bgPick(); return BGS.filter(function(b){return b[0]===k
 function bgPickHtml(){
   var cur=bgPick();
   return '<div class="bgpick">'+BGS.map(function(b){
-    return '<button data-k="'+b[0]+'" class="'+(b[0]===cur?'on':'')+'" onclick="setBg(\''+b[0]+'\')"><i class="th-'+b[0]+'"'+(b[0]==='snow'||b[0]==='shuffle'?'':' style="background-image:url(bg/t-'+b[0]+'.jpg)"')+'>'+({snow:'❄️',shuffle:'🎲'}[b[0]]||'')+'</i>'+b[1]+'</button>';
+    return '<button data-k="'+b[0]+'" class="'+(b[0]===cur?'on':'')+'" onclick="setBg(\''+b[0]+'\')"><i class="th-'+b[0]+'"'+(b[0]==='snow'||b[0]==='shuffle'?'':' style="background-image:url(bg/t-'+b[0]+'.jpg?2)"')+'>'+({snow:'❄️',shuffle:'🎲'}[b[0]]||'')+'</i>'+b[1]+'</button>';
   }).join('')+'</div>';
 }
 function setHtml(){
