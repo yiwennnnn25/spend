@@ -446,7 +446,7 @@
   .toast.act span{overflow:hidden;text-overflow:ellipsis}
   .toast.act button{border:0;background:var(--grad);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:16px;flex-shrink:0}
   .heat div:active{transform:scale(.92)}
-  .upd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);
+  .upd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);left:50%;transform:translateX(-50%);
     display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;
     padding:7px 8px 7px 14px;border-radius:22px;z-index:60;box-shadow:0 6px 20px rgba(60,45,90,.28)}
   .upd button{border:0;background:var(--grad);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:16px}
@@ -508,10 +508,14 @@
      few twinkles behind everything; glossy keys that light up under the
      finger; the amount in a lavender→pink→butter gradient that bounces
      as you type; each group tile its own pastel; a sheen on Next and Log. ══ */
-  /* the iPhone's status bar takes the body's plain colour (white if there is
-     none), so body carries --top, the colour along the picture's top edge.
-     html must stay bare: with a background of its own, body's would cover #sky */
-  html{--top:#e9dcf9;--sk:none;background:none}
+  /* The strip behind the iPhone's clock. iOS 26 looks for a fixed, full-width,
+     solid element at the very top of the page and takes its colour. With none
+     it blurs white over the page, or borrows the "just logged" card's white.
+     #topbar is that element: keep it solid, over 10px tall, and keep other
+     fixed things out of the top 14px. body carries the same --top as a
+     fallback; html must stay bare or body's colour would cover #sky */
+  #topbar{position:fixed;top:0;left:0;right:0;height:14px;z-index:5;background-color:var(--top)}
+  html{--top:#e9dcf9;--fade:34px;--sk:none;background:none}
   body{background:var(--top)}
   #sky{position:fixed;inset:0;z-index:-1;background:var(--sk);pointer-events:none;overflow:hidden}
   #sky::before{content:'';position:absolute;width:340px;height:340px;left:-120px;top:22%;border-radius:50%;
@@ -618,7 +622,7 @@
   html[data-bg="hills"]{--top:#f6edde;--sk:linear-gradient(180deg,#f6eedd,#cfd8c2 60%,#8fa68d);--hi:#2f3d33;--hs:#4b5a49;--ki:#2f3d33;--ac:#3c5f46;--bf:linear-gradient(90deg,#7f9d7c,#d8b77c);--on:#dfe6d3;--nv:rgba(252,251,243,.94)}
   html[data-bg="peony"]{--top:#f7e0de;--sk:linear-gradient(180deg,#fff6f0,#fbe3df);--hi:#4c2f38;--hs:#75505b;--ki:#4c2f38;--ac:#a23f5c;--bf:linear-gradient(90deg,#d9808f,#edb9a0);--tl:rgba(255,252,251,.88);--on:#f8dcdc}
   html[data-bg="dusk"]{--top:#7b70b5;--sk:linear-gradient(180deg,#3b3a72,#7a5f9c 34%,#e3a9b8 60%,#b98ab0);--hi:#fff5ee;--hs:#faf4fc;--ki:#43305c;--ac:#fff3e6;--bf:linear-gradient(90deg,#f0a6b8,#ffd9b0);--bt:rgba(255,245,250,.30);--on:#efd5e2}
-  html[data-bg="bubbles"]{--top:#fffff6;--sk:linear-gradient(180deg,#fdf4e9,#f5dfe7 50%,#ebdeee);--ac:#a04a74;--bf:linear-gradient(90deg,#c99adf,#f5aab0)}
+  html[data-bg="bubbles"]{--top:#f4dcec;--fade:260px;--sk:linear-gradient(180deg,#fdf4e9,#f5dfe7 50%,#ebdeee);--ac:#a04a74;--bf:linear-gradient(90deg,#c99adf,#f5aab0)}
   html[data-bg="snow"]{--top:#dbe8fc;--sk:linear-gradient(180deg,#dbe8fc 0%,#ebe4fb 50%,#fbe3ee 100%);--hi:#3b3f63;--hs:#565b82;--ki:#3f3f66;--ac:#5c5fa8;--bf:linear-gradient(90deg,#9fb6ee,#d3a9e6);--on:#dfe4fa}
   /* bottom-anchored: a short phone loses sky, never the scene */
   #sky .pic{position:absolute;inset:0;background-size:100% 100%,cover;background-position:0 0,50% 100%} /* top edge melts into the status bar's colour */
@@ -636,7 +640,7 @@
   .gear{border:0;background:none;width:40px;height:40px;margin:-8px -9px -8px 0;padding:0;display:grid;place-items:center;border-radius:50%;position:relative;cursor:pointer}
   .gear svg{width:21px;height:21px;fill:none;stroke:var(--hs);stroke-width:1.9;stroke-linecap:round}
   .gear:active{transform:scale(.92)}
-  .gear #cloud{position:absolute;right:1px;top:2px;font-size:11px}
+  .gear #cloud{position:absolute;right:38px;top:12px;font-size:12px;line-height:16px} /* beside the icon, not on it */
   html[data-bg="peony"] .gear{background:rgba(255,252,251,.88)}
   .mtot,.mtot.up{font-size:33px;color:var(--hi);margin-top:0}
   .mtot small{font-size:15px;color:var(--hs)}
@@ -727,6 +731,7 @@
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
+<div id="topbar" aria-hidden="true"></div>
   <header onclick="insMonth=null;insTab='month';openSheet('break')">
     <div class="htop"><div class="month" id="monthLbl">—</div>
       <button class="gear" onclick="event.stopPropagation();openSheet('set')" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span id="cloud"></span></button></div>
@@ -783,7 +788,7 @@
 
 <script>
 "use strict";
-var APP_VERSION='2026-12-24a'; /*APPVER:2026-12-24a*/
+var APP_VERSION='2026-12-25a'; /*APPVER:2026-12-25a*/
 /* Categories are groups with optional sub-categories. An entry stores the
    group in `cat` (so every total, and the suite reading the gist, still
    rolls up by group) and the sub in `sub`. A group with no subs logs
@@ -2816,7 +2821,7 @@ function paintSky(){
   if(b==='snow'){
     for(i=0;i<32;i++) h+='<span class="fl" style="left:'+R(0,100)+'%;font-size:'+R(10,24)+'px;opacity:'+R(.75,1)+';--d:'+R(10,20)+'s;--dl:-'+R(0,20)+'s">'+(i%3?'•':'❄')+'</span>';
   } else {
-    h='<div class="pic" style="background-image:linear-gradient(var(--top),transparent 20px),url(bg/'+b+'.jpg?2)"></div>';
+    h='<div class="pic" style="background-image:linear-gradient(var(--top) 14px,transparent var(--fade)),url(bg/'+b+'.jpg?3)"></div>';
     var tw=b==='sky'?[['8%','20%','#c3b1f3',12,0],['88%','24%','#e9a9d9',14,1.2],['76%','36%','#f2c94c',9,2.1],['13%','37%','#e9a9d9',10,.6],['94%','9%','#c3b1f3',11,2.8]]
       :b==='paint'||b==='dusk'?[['9%','19%','#fff',12,0],['90%','22%','#fff',13,1.3],['80%','31%','#fff',9,2.2],['14%','33%','#fff',9,.7],['62%','19%','#fff',8,1.8],['37%','20%','#fff',8,2.9]]:[];
     tw.forEach(function(t){ h+='<i style="left:'+t[0]+';top:'+t[1]+';color:'+t[2]+';font-size:'+t[3]+'px;animation-delay:'+t[4]+'s">✦</i>'; });
@@ -2830,7 +2835,7 @@ function bgName(){ var k=bgPick(); return BGS.filter(function(b){return b[0]===k
 function bgPickHtml(){
   var cur=bgPick();
   return '<div class="bgpick">'+BGS.map(function(b){
-    return '<button data-k="'+b[0]+'" class="'+(b[0]===cur?'on':'')+'" onclick="setBg(\''+b[0]+'\')"><i class="th-'+b[0]+'"'+(b[0]==='snow'||b[0]==='shuffle'?'':' style="background-image:url(bg/t-'+b[0]+'.jpg?2)"')+'>'+({snow:'❄️',shuffle:'🎲'}[b[0]]||'')+'</i>'+b[1]+'</button>';
+    return '<button data-k="'+b[0]+'" class="'+(b[0]===cur?'on':'')+'" onclick="setBg(\''+b[0]+'\')"><i class="th-'+b[0]+'"'+(b[0]==='snow'||b[0]==='shuffle'?'':' style="background-image:url(bg/t-'+b[0]+'.jpg?3)"')+'>'+({snow:'❄️',shuffle:'🎲'}[b[0]]||'')+'</i>'+b[1]+'</button>';
   }).join('')+'</div>';
 }
 function setHtml(){
